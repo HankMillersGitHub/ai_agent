@@ -336,16 +336,120 @@ d3 = dict()
 }
 print(students)'''
 
+# 字典的增删改查
+'''d1 = {'name':'zhangsan','age':13,'gender':'male'}
+# 第一种查询方式 如果查询的key不存在则会报错
+print(d1['name'])
+# 第二种查询方式，如果查询的key不存在则提示自定义内容
+print(d1.get('hobby','您查询的key不存在'))
+# 新增
+d1['hobby'] = ['抽烟','喝酒','烫头']
+print(d1)
+# 修改 与新增写法一致，如果字典中没有对应的key就是新增，如果有就是修改
+d1['name'] = 'lisi'
+print(d1)
+# 批量修改
+d1.update({'name':'wangwu','age':18})
+print(d1)
+# 删除
+del d1['name'] # 删除指定key所对应的键值对
+print(d1)
+print(d1.pop('age')) # 删除指定key所对应的键值对并返回值
+print(d1.pop('class', '删除失败，您想删除的key不存在'))
+d1.clear() # 清空字典
+print(d1)'''
 
+# 字典的常用方法
+'''d1 = {'name':'zhangsan','age':13,'gender':'male'}
+# 字典.keys() 返回一个由key组成的dict_keys
+# dict_keys 可以被遍历，但是不能通过下标访问元素
+print(d1.keys())
+# 可以通过python内置的list函数将dict_keys转换成list
+list1 = list(d1.keys())
+print(list1)
+# 字典.values() 返回一个由value组成的dict_values
+print(d1.values())
+# 字典.items() 返回字典中的所有键值对，每个键值对以元组的形式呈现,并且数据类型和以上相同 也是dict_items
+print(d1.items())'''
 
+# 字典的循环遍历
+'''d1 = {'name':'zhangsan','age':13,'gender':'male'}
+for key in d1:
+    print(f'{key}的值是：{d1[key]}')'''
 
+# 通用操作
+'''
+list() 
+tuple()
+set()
+dict()
+str()
+以上五个方法都可以即定义空数据容器，也可以将其他类型的数据容器转为本方法对应的数据容器
 
+成员运算符 in / not in 用来判断某个元素是否存在于容器内
+d1 = {'name':'zhangsan','age':19}
+print('age' in d1)'''
 
+# 数据容器
+# 练习1
+'''fruits = {
+    '苹果': 4.5,
+    '香蕉': 3.2,
+    '橙子': 5.8,
+    '草莓': 12.0,
+    '哈密瓜': 8.8
+}
+# 输出所有的水果
+for key in fruits:
+    print(key)
+# 找到最贵的水果
+expensive = 0
+for key in fruits:
+    if fruits[key] > expensive:
+        expensive = fruits[key]
+for key in fruits:
+    if fruits[key] == expensive:
+        print(f"最贵的水果是：{key}")
+key = max(fruits,key=fruits.get)
+print(key)'''
 
+# 练习2：学生成绩表
+students = [
+    {
+        'name': '张三',
+        'scores': {'语文': 88, '数学': 92, '英语': 95}
+    },
+    {
+        'name': '李四',
+        'scores': {'语文': 75, '数学': 83, '英语': 80}
+    },
+    {
+        'name': '王五',
+        'scores': {'语文': 92, '数学': 95, '英语': 88}
+    }
+]
+# 计算每个学生的平均分
+'''for stu in students:
+    scores = stu['scores'].values()
+    avg = sum(scores) / len(scores)
+    print(f'{stu['name']}的平均分是：{avg:.2f}')'''
+# 找到总分最高的学生
+'''best_score = 0
+best_name = ''
+for stu in students:
+    sum_score = sum(stu['scores'].values())
+    if sum_score > best_score:
+        best_score = sum_score
+        best_name = stu['name']
+print(f'总分最高的学生是：{best_name},分数是：{best_score}')
+'''
 
-
-
-
-
-
-
+# 练习3
+'''comment = '这家奶茶真好喝，环境也不错，就是价格有点贵，好喝好喝好喝！强烈推荐！'
+# 统计好喝出现的次数
+print(comment.count('好喝'))
+# 将字符串中的贵替换为略高
+print(comment.replace('贵','略高'))
+# 判断是否包含推荐二字
+print('推荐' in comment)
+'''
