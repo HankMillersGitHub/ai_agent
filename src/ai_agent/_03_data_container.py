@@ -414,7 +414,7 @@ key = max(fruits,key=fruits.get)
 print(key)'''
 
 # 练习2：学生成绩表
-students = [
+'''students = [
     {
         'name': '张三',
         'scores': {'语文': 88, '数学': 92, '英语': 95}
@@ -427,7 +427,7 @@ students = [
         'name': '王五',
         'scores': {'语文': 92, '数学': 95, '英语': 88}
     }
-]
+]'''
 # 计算每个学生的平均分
 '''for stu in students:
     scores = stu['scores'].values()
