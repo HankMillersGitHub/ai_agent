@@ -1,11 +1,7 @@
 '''
 
 '''
-from ctypes.wintypes import WORD
 from datetime import datetime
-from time import sleep
-
-from prompt_toolkit.shortcuts import print_container
 
 # ## 类
 '''# 定义类
@@ -203,7 +199,7 @@ print(p2.age)'''
 
 
 # ## 魔法方法
-# !! 以 __xx__ 形式命名的方法被称为魔法方法 类似数据容器的常用方法 如replace split等
+'''# !! 以 __xx__ 形式命名的方法被称为魔法方法 类似数据容器的常用方法 如replace split等
 class Person:
     def __init__(self, name, age, gender):
         self.name = name
@@ -220,3 +216,347 @@ p1 = Person('zhangsan',18,'male')
 p2 = Person('lisi',19,'famale')
 print(p1 < p2)
 print(p1)
+'''
+
+# ## object类
+'''class Person:
+    def __init__(self,name):
+        self.name = name
+
+p1 = Person('zhangsan')
+# !! 使用dir方法可以查看实例身上所有可以访问到的东西
+print(dir(p1))
+'''
+
+# ## 多态
+# $$ 标准多态
+'''class Animal:
+    def speak(self):
+        print('动物正在发出叫声！！')
+
+class Dog(Animal):
+    def speak(self):
+        print("汪汪汪")
+class Cat(Animal):
+    def speak(self):
+        print("喵喵喵")
+class Pig:
+    def speak(self):
+        print("哼哼哼")
+# !! 以下函数中的参数部分是类型注解
+def make_sound(animal:Animal):
+    animal.speak()
+a1 = Animal()
+d1 = Dog()
+c1 = Cat()
+p1 = Pig()
+make_sound(a1)
+make_sound(d1)
+make_sound(c1)
+make_sound(p1) # 因为python不会进行类型检查，所以这里不会报错 但是其他语言的这里会报错
+'''
+# $$ 鸭子多态
+'''# 一个东西走路像鸭子，叫起来也像鸭子，那他就是鸭子
+class Dog:
+    def speak(self):
+        print("汪汪汪")
+class Cat:
+    def speak(self):
+        print("喵喵喵")
+class Pig:
+    def speak(self):
+        print("哼哼哼")
+class Computer:
+    def speak(self):
+        print("滋滋滋")
+def make_sound(animal):
+    animal.speak()
+d1 = Dog()
+c1 = Cat()
+p1 = Pig()
+computer1 = Computer()
+make_sound(d1)
+make_sound(c1)
+make_sound(p1)
+make_sound(computer1)'''
+
+# ## 抽象类
+'''# !! 一个类继承了abc之后他就是抽象类，作为子类的规范使用，并实现其中定义的抽象方法
+from abc import ABC,abstractmethod
+class MustRun(ABC):
+    @abstractmethod
+    def run(self):
+        pass
+    def speak(self):
+        print(f'hello my name is {self.name}')
+class Person(MustRun):
+    def __init__(self,name,age,gender):
+        self.name = name
+        self.age = age
+        self.gender = gender
+    def run(self):
+        print(f'my name is {self.name},i am running')
+p1 = Person('zhangsan',19,'male')
+p1.run()
+p1.speak()'''
+
+# 小练习
+# $$ 自己写的
+"""class Person:
+    def __init__(self,name,age,gender):
+        self.name = name
+        self.age = age
+        self.gender = gender
+class Student(Person):
+    grade = None
+    def __init__(self,name,age,gender,sid):
+        super().__init__(name,age,gender)
+        self.sid = sid
+class Manager:
+    students = []
+    def __init__(self):
+        pass
+    def create_id(self):
+        the_first_half = str(datetime.now().year)
+        if len(self.students) + 1 > 9:
+            the_latter_half = '0' + str(len(self.students) + 1)
+        else:
+            the_latter_half = '00' + str(len(self.students) + 1)
+        return str(the_first_half + the_latter_half)
+    def create_student(self):
+        begin_len = len(self.students)
+        new_id = self.create_id()
+        for s in self.students:
+            if new_id == s.sid:
+                new_id = self.create_id()
+                continue
+        sname = input('请输入学生的姓名：')
+        sage = input('请输入学生的年龄：')
+        sgender = input('请输入学生的性别：')
+        s = Student(sname,sage,sgender,new_id)
+        self.students.append(s)
+        end_len = len(self.students)
+        if end_len - begin_len == 1:
+            print('添加成功！')
+    def del_student(self,id):
+        for index,s in enumerate(self.students):
+            if id == s.sid:
+                self.students.pop(index)
+                print(f'{id}已被删除')
+                break
+    def show_students(self):
+        print(f"学号\t\t姓名\t年龄\t性别\t成绩列表")
+        for s in self.students:
+            print(f'{s.sid}\t{s.name}\t{s.age}\t{s.gender}\t{s.grade}')
+    def handle_grade_str(self,grade):
+        grade_in_each_subject = grade.split(',')
+        temporary_list = []
+        for i in grade_in_each_subject:
+            # 科目
+            subject = i.split('-')[0]
+            # 分数
+            grade = i.split('-')[1]
+            temporary_list.append({subject: grade})
+        return temporary_list
+    def grade_entry(self,id,grade):
+        '''
+        :descript: 成绩录入
+        :param id: 学生学号
+        :param grade: 语文-90,数学-80 以此为例
+        '''
+        for s in self.students:
+            if id == s.sid:
+                # 各科成绩列表 ['语文-90','数学-80']
+                s.grade = self.handle_grade_str(grade)
+
+# 主菜单
+flag = True
+manager = Manager()
+while flag:
+    print("************学生管理************")
+    print("***********1. 添加学生*************")
+    print("***********2. 删除学生*************")
+    print("***********3. 查看所有学生************")
+    print("***********4. 录入成绩************")
+    print("***********5. 退出************")
+    chose = input('请输入您的选择：')
+    if chose == '1':
+        manager.create_student()
+    elif chose == '2':
+        did = input('请输入要删除的学生id：')
+        manager.del_student(did)
+    elif chose == '3':
+        manager.show_students()
+    elif chose == '4':
+        sid = input('请输入要录入成绩的学生id：')
+        print('请以以下格式添加学生成绩：')
+        print('语文-100,数学-80,英语-60')
+        grade = input('请输入成绩：')
+        manager.grade_entry(sid,grade)
+    elif chose == '5':
+        confirm = input('确定要退出吗？yes/no：')
+        if confirm == 'yes':
+            flag = False
+        else:
+            continue"""
+# $$ AI写的
+'''from datetime import datetime
+from typing import Optional
+
+
+# ==================== 数据层 ====================
+
+class Person:
+    """人员基类：只放所有人员共有的实例属性。"""
+
+    def __init__(self, name: str, age: int, gender: str) -> None:
+        self.name = name
+        self.age = age
+        self.gender = gender
+
+
+class Student(Person):
+    """学生类。
+
+    - count 是类属性：统计历史累计人数，只增不减，用于生成学号。
+    - 姓名/年龄/性别/学号/成绩都是实例属性：每个学生各自一份。
+    """
+
+    count: int = 0                       # 类属性：共享计数器
+
+    def __init__(self, name: str, age: int, gender: str) -> None:
+        super().__init__(name, age, gender)          # 复用父类初始化
+
+        Student.count += 1                            # 用类名改类属性
+        self.sid: str = f"{datetime.now().year}{Student.count:03d}"
+        self.scores: dict[str, float] = {}            # 实例属性，映射用 dict
+
+    def add_score(self, subject: str, score: float) -> None:
+        self.scores[subject] = score
+
+    def cal_avg(self) -> float:
+        if not self.scores:
+            return 0.0
+        return sum(self.scores.values()) / len(self.scores)
+
+    def __str__(self) -> str:                         # 对象自己负责展示
+        return (
+            f"{self.sid}\t{self.name}\t{self.age}\t{self.gender}\t"
+            f"{self.scores}\t平均分:{self.cal_avg():.2f}"
+        )
+
+
+# ==================== 业务层 ====================
+
+class Manager:
+    """管理类：数据放实例属性，业务方法围绕 self.students 操作。"""
+
+    def __init__(self) -> None:
+        self.students: list[Student] = []             # 实例属性，不用类属性！
+
+    # ---------- 工具 ----------
+    @staticmethod
+    def parse_scores(text: str) -> dict[str, float]:
+        """把 '语文-90,数学-80' 解析成 {'语文': 90.0, '数学': 80.0}。
+
+        独立于实例，用 staticmethod；处理中文逗号、空白、格式错误。
+        """
+        result: dict[str, float] = {}
+        normalized = text.replace("，", ",")          # 兼容中文逗号
+        for item in normalized.split(","):
+            item = item.strip()
+            if not item:
+                continue
+            if "-" not in item:
+                print(f"格式错误，已跳过：{item}")
+                continue
+            subject, score_str = item.split("-", 1)
+            try:
+                result[subject.strip()] = float(score_str)
+            except ValueError:
+                print(f"分数不是数字，已跳过：{item}")
+        return result
+
+    def _find(self, sid: str) -> Optional[Student]:
+        """按学号查找，找不到返回 None。避免到处写 for + 静默返回。"""
+        for stu in self.students:
+            if stu.sid == sid:
+                return stu
+        return None
+
+    # ---------- 业务 ----------
+    def add_student(self) -> None:
+        name = input("请输入学生姓名：").strip()
+        try:
+            age = int(input("请输入学生年龄："))
+        except ValueError:
+            print("年龄必须是整数，添加失败！")
+            return
+        gender = input("请输入学生性别：").strip()
+
+        stu = Student(name, age, gender)
+        self.students.append(stu)
+        print(f"添加成功！学号是：{stu.sid}")
+
+    def del_student(self) -> None:
+        sid = input("请输入要删除的学生学号：").strip()
+        stu = self._find(sid)
+        if stu is None:
+            print(f"学号 {sid} 不存在，删除失败！")
+            return
+        self.students.remove(stu)
+        print(f"已删除学号 {sid} 的学生。")
+
+    def show_students(self) -> None:
+        if not self.students:
+            print("暂无学生信息。")
+            return
+        print("学号\t\t姓名\t年龄\t性别\t成绩\t平均分")
+        for stu in self.students:
+            print(stu)                                # 用 __str__
+
+    def grade_entry(self) -> None:
+        sid = input("请输入要录入成绩的学生学号：").strip()
+        stu = self._find(sid)
+        if stu is None:
+            print(f"学号 {sid} 不存在，录入失败！")
+            return
+        print("格式示例：语文-100,数学-80,英语-60")
+        text = input("请输入成绩：")
+        parsed = Manager.parse_scores(text)
+        if not parsed:
+            print("没有解析到有效成绩。")
+            return
+        for subject, score in parsed.items():
+            stu.add_score(subject, score)
+        print("成绩录入成功！")
+
+    # ---------- 主循环 ----------
+    def run(self) -> None:
+        menu = {
+            "1": ("添加学生", self.add_student),
+            "2": ("删除学生", self.del_student),
+            "3": ("查看所有学生", self.show_students),
+            "4": ("录入成绩", self.grade_entry),
+        }
+        while True:
+            print("\n************学生管理************")
+            for key, (label, _) in menu.items():
+                print(f"{key}. {label}")
+            print("5. 退出")
+
+            choice = input("请输入操作编号：").strip()
+            if choice == "5":
+                if input("确定退出吗？yes/no：").strip().lower() == "yes":
+                    print("系统退出。。。")
+                    break
+                continue
+            action = menu.get(choice)
+            if action is None:
+                print("输入有误！")
+            else:
+                action[1]()
+
+
+if __name__ == "__main__":
+    Manager().run()'''
